@@ -26,6 +26,7 @@ package cmd
 
 import (
 	"github.com/jkaninda/mysql-bkup/internal"
+	"github.com/jkaninda/mysql-bkup/pkg/logger"
 	"github.com/jkaninda/mysql-bkup/utils"
 	"github.com/spf13/cobra"
 )
@@ -38,7 +39,7 @@ var BackupCmd = &cobra.Command{
 		if len(args) == 0 {
 			internal.StartBackup(cmd)
 		} else {
-			utils.Fatal(`"backup" accepts no argument %q`, args)
+			logger.Fatal(`"backup" accepts no argument %q`, args)
 		}
 	},
 }
